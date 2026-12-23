@@ -11,9 +11,9 @@
 <body>
 
 <header class="site-header">
-  <a class="logo">關於某個誰的創作</a>
+  <a class="logo">某個誰的創作</a>
   <nav>
-    <a href="https://quill-llama-126.notion.site/7ea932ab83704c80a493ab5debdaef87" target="_blank" rel="noopener noreferrer">關於威茲肯涅拉</a>
+    <a href="https://quill-llama-126.notion.site/7ea932ab83704c80a493ab5debdaef87" target="_blank" rel="noopener noreferrer">威茲肯涅拉</a>
   </nav>
 </header>
 
@@ -66,9 +66,16 @@
 
   <article class="work-card">
     <h2>向遙遠的彼方</h2>
+    <p id="starlight-count" aria-live="polite" hidden>目前星光：0</p>
     <p id="random-text-part" aria-live="polite">【好久好久以前】</p>
     <p id="random-text-output" aria-live="polite">按下按鈕，抽取一句故事文本。</p>
-    <button class="random-text-button" id="random-text-button" type="button">抽取文字</button>
+    <form class="star-riddle-form" id="star-riddle-form" hidden>
+      <label for="star-riddle-answer">輸入答案：</label>
+      <input id="star-riddle-answer" type="text" autocomplete="off">
+      <button class="random-text-button" type="submit">送出</button>
+    </form>
+    <p id="star-riddle-feedback" aria-live="polite" hidden></p>
+    <button class="random-text-button" id="random-text-button" type="button">繼續</button>
     <div class="text-order-container" id="text-order-container" hidden>
       <p>拖曳方塊或使用上下方向鍵，依原本順序由上至下排列：</p>
       <ul class="text-order-list" id="text-order-list" aria-label="文本排序"></ul>
