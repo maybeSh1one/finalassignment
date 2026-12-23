@@ -62,11 +62,16 @@ const thirdFloorRiddlePrompt = [
   他被神降下責罰，只能永遠待在世界盡頭。<br><br>\
   迷途的旅人，你可知他的名謂？</strong>"
 ].join("<br><br>");
-const thirdFloorRiddleContinuation = [
+const builtTowerThirdFloorRiddleContinuation = [
+  "「Atlas的故事......或許這樣的結局，也是一種解脫吧。」",
+  "<small>巫師的情緒似乎有些低落。</small>",
+  "「這座高塔也撐起了一片天空，而守塔人就像Atlas一樣。」"
+].join("<br><br>");
+const fallenTowerThirdFloorRiddleContinuation = [
   "「Atlas的故事......或許這樣的結局，也是一種解脫吧。」",
   "<small>巫師的情緒似乎有些低落。</small>",
   "「『星光墜落之塔』嗎，他撐起了這片天，像Atlas一樣。」",
-  "「至於墜落的星光......走到這兒了，你猜出來了嗎？」",
+  "「至於墜落的星光......小星光，走到這兒了，你猜出來了嗎？」",
   "<strong>【請繼續前行】<br><br>\
   【請不要停止】<br><br>\
   【請不要退縮】<br><br>\
@@ -87,8 +92,7 @@ const fourthFloorRiddleContinuation = [
   "也只是年初、年末，說長不長、說短不短，他總說是馬失前蹄，可登上山頂從不能靠一時氣運。",
   "自此，明日之星不再閃耀。",
   "只希望朝陽升起能融化他心中的冰雪。",
-  "「在朝陽升起之餘，我希望新生的星光能給他一些堅持的理由。」",
-  "「好啦，上去吧。」"
+  "「好啦，上樓吧！」"
 ].join("<br><br>");
 const whiteBirchLakeRiddlePrompt = [
   "一團海帶......噢，那是人？只是亂糟糟的黑色捲髮像海帶一樣。他坐在折疊椅上，手裡拿著釣竿。腳邊的水桶空蕩蕩的，好像什麼都沒釣到。",
@@ -142,7 +146,7 @@ const lapusNarratDialogues = [
     ].join("<br><br>")
   }
 ];
-const fifthFloorEndStory = [
+const fifthFloorEndStoryPrelude = [
   "<small>神秘釣客倚在窗沿，手裡拿著一本白色封皮的精裝書。</small>",
   "「星光找到終點了嗎？應該還差一些吧。」",
   "「故事……我沒什麼有趣的故事。但還是能分享一些……童話一樣的東西。」",
@@ -151,8 +155,16 @@ const fifthFloorEndStory = [
   "報恩的狼給予獵人兩個祝福，並將狼人帶下雪山，來到這座森林隱居。",
   "多年之後，這裡熱鬧了起來，才有狼人、獵人、守衛、巫師、兩個平民……當然還有預言家。",
   "他們在森林裡建造這座高塔，等待迷途旅人的到來。",
-  "這裡能實現所有願望，可實現願望是需要代價的。",
-  "「大概是這樣吧，只是些陳年往事，希望能......好了，繼續前進吧。」"
+  "這裡能實現所有願望，可實現願望是需要代價的。"
+].join("<br><br>");
+const fifthFloorEndStory = [
+  fifthFloorEndStoryPrelude,
+  "「大概是這樣吧……好了，繼續前進吧。」"
+].join("<br><br>");
+const fallenTowerFifthFloorEndStory = [
+  fifthFloorEndStoryPrelude,
+  "「在朝陽升起之餘，我希望新生的星光能給他一些堅持的理由。」",
+  "「好啦，上去吧。」"
 ].join("<br><br>");
 const towerTopStory = [
   "來到塔頂，這裡是個六角形的房間，被分成六塊，而你的位置剛好在房間中央。",
@@ -269,7 +281,7 @@ const textParts = [
       出發吧，新生的星光！向著迷霧、向著深淵，向著未知的篇章。"
     ]
   },
-/*
+
   {label: "【森林使者的六問】",
     requiresOrdering: true,
     texts: [
@@ -314,7 +326,7 @@ const textParts = [
       【小松鼠的第？問】"
     ]
   },
-*/
+
   {
     label: "【白樺棧道的盡頭】",
     sequential: true,
@@ -882,7 +894,7 @@ function handleAtlasRiddleSubmit(event) {
 
   const answer = atlasRiddleAnswer.value.trim();
   if (answer !== "亞特拉斯" && answer.toLowerCase() !== "atlas") {
-    atlasRiddleFeedback.textContent = "「不是呢，再想想吧，小星光。」";
+    atlasRiddleFeedback.innerHTML = "「不是喔。」<br>「順帶一提，這次可沒有提示了。」";
     atlasRiddleFeedback.hidden = false;
     atlasRiddleAnswer.value = "";
     atlasRiddleAnswer.focus();
@@ -894,10 +906,13 @@ function handleAtlasRiddleSubmit(event) {
   atlasRiddleForm.hidden = true;
   atlasRiddleFeedback.hidden = true;
   randomTextButton.disabled = true;
-  drawnTexts.push(thirdFloorRiddleContinuation);
+  const riddleContinuation = starRiddleSolved
+    ? fallenTowerThirdFloorRiddleContinuation
+    : builtTowerThirdFloorRiddleContinuation;
+  drawnTexts.push(riddleContinuation);
   randomTextHistory.value = drawnTexts.map(formatTextForHistory).join("\n");
   preludePlaybackPending = true;
-  displayTextGradually(thirdFloorRiddleContinuation);
+  displayTextGradually(riddleContinuation);
 }
 
 function handleTideRiddleSubmit(event) {
@@ -907,10 +922,8 @@ function handleTideRiddleSubmit(event) {
   }
 
   const answer = tideRiddleAnswer.value.trim();
-  if (answer !== "潮汐") {
-    tideRiddleFeedback.textContent = answer === "海浪"
-      ? "「很接近了喔！」"
-      : "「嗯~不太對呢，要不再想想？」";
+  if (answer !== "潮汐" && answer !== "海浪") {
+    tideRiddleFeedback.textContent = "「嗯~不太對呢，要不再想想？」";
     tideRiddleFeedback.hidden = false;
     tideRiddleAnswer.value = "";
     tideRiddleAnswer.focus();
@@ -1346,7 +1359,9 @@ nextPhaseButton.addEventListener("click", () => {
   atlasRiddleFeedback.hidden = true;
   tideRiddleForm.hidden = true;
   tideRiddleFeedback.hidden = true;
-  const endStory = textParts[currentPartIndex].prelude;
+  const endStory = currentPartIndex === fifthFloorEndPartIndex && starRiddleSolved
+    ? fallenTowerFifthFloorEndStory
+    : textParts[currentPartIndex].prelude;
   randomTextPart.textContent = textParts[currentPartIndex].label;
   currentLocation.textContent = textParts[currentPartIndex].locationLabel
     ? `目前位置：${textParts[currentPartIndex].locationLabel}`
