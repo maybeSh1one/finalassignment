@@ -67,14 +67,42 @@
   <article class="work-card">
     <h2>向遙遠的彼方</h2>
     <p id="starlight-count" aria-live="polite" hidden>目前星光：0</p>
+    <p id="tower-ra-counter" aria-live="polite" hidden></p>
     <p id="random-text-part" aria-live="polite">【好久好久以前】</p>
     <p id="random-text-output" aria-live="polite">按下按鈕，抽取一句故事文本。</p>
+    <p id="current-location" aria-live="polite" hidden></p>
+    <button class="random-text-button" id="next-phase-button" type="button" hidden>前往本層終點</button>
+    <button class="random-text-button" id="next-floor-button" type="button" hidden>前往下一層</button>
+    <div id="moonlit-item-actions" hidden></div>
+    <p id="moonlit-item-feedback" aria-live="polite" hidden></p>
     <form class="star-riddle-form" id="star-riddle-form" hidden>
       <label for="star-riddle-answer">輸入答案：</label>
       <input id="star-riddle-answer" type="text" autocomplete="off">
       <button class="random-text-button" type="submit">送出</button>
     </form>
     <p id="star-riddle-feedback" aria-live="polite" hidden></p>
+    <form class="star-riddle-form" id="atlas-riddle-form" hidden>
+      <label for="atlas-riddle-answer">回答巫師：</label>
+      <input id="atlas-riddle-answer" type="text" autocomplete="off">
+      <button class="random-text-button" type="submit">送出</button>
+    </form>
+    <p id="atlas-riddle-feedback" aria-live="polite" hidden></p>
+    <form class="star-riddle-form" id="tide-riddle-form" hidden>
+      <label for="tide-riddle-answer">回答小獵人：</label>
+      <input id="tide-riddle-answer" type="text" autocomplete="off">
+      <button class="random-text-button" type="submit">送出</button>
+    </form>
+    <p id="tide-riddle-feedback" aria-live="polite" hidden></p>
+    <form class="star-riddle-form" id="white-birch-lake-riddle-form" hidden>
+      <label for="white-birch-lake-riddle-answer">回答釣客：</label>
+      <input id="white-birch-lake-riddle-answer" type="text" autocomplete="off">
+      <button class="random-text-button" type="submit">送出</button>
+    </form>
+    <div id="lapus-narrat-controls" hidden>
+      <button class="random-text-button" id="lapus-narrat-dialogue-button" type="button">對話</button>
+      <button class="random-text-button" id="lapus-narrat-continue-button" type="button">繼續故事</button>
+    </div>
+    <div id="lapus-narrat-dialogue-options" hidden></div>
     <button class="random-text-button" id="random-text-button" type="button">繼續</button>
     <div class="text-order-container" id="text-order-container" hidden>
       <p>拖曳方塊或使用上下方向鍵，依原本順序由上至下排列：</p>
