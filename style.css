@@ -112,7 +112,7 @@ body {
 
 .work {
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
   gap: 20px;
   width: 84%;
   max-width: 1040px;
@@ -123,11 +123,15 @@ body {
   display: flex;
   flex-direction: column;
 
-  flex: 1 1 240px;
+  flex: none;
   padding: 24px;
   border: 2px solid #1f5d78;
   border-radius: 16px;
   background: #FFFFFF;
+}
+
+#random-text-output {
+  white-space: pre-line;
 }
 
 .work-card a {
@@ -140,6 +144,99 @@ body {
 
   margin-top: auto;
   align-self: flex-start;
+}
+
+.work-card .random-text-button {
+  margin-top: auto;
+  align-self: flex-start;
+  padding: 9px 14px;
+  border: 0;
+  border-radius: 8px;
+  color: #000000;
+  background: #E7EAF2;
+  font: inherit;
+  cursor: pointer;
+}
+
+.work-card .random-text-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.text-order-container {
+  margin-top: 20px;
+}
+
+.text-order-list {
+  margin: 0 0 12px;
+  padding: 0;
+  list-style: none;
+}
+
+.text-order-item,
+.backpack-item {
+  margin-bottom: 8px;
+  padding: 12px;
+  border: 1px solid #498083;
+  border-radius: 8px;
+  background: #E7EAF2;
+  cursor: grab;
+  user-select: none;
+}
+
+.text-order-item:active,
+.backpack-item:active {
+  cursor: grabbing;
+}
+
+.text-order-item:focus-visible,
+.backpack-item:focus-visible {
+  outline: 2px solid #1f5d78;
+  outline-offset: 2px;
+}
+
+.text-order-item.dragging,
+.backpack-item.dragging {
+  opacity: 0.5;
+}
+
+.backpack-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.backpack-item {
+  margin: 0;
+}
+
+.text-order-feedback {
+  min-height: 1.5em;
+  color: #b00020;
+  font-weight: bold;
+}
+
+.random-text-history-container {
+  margin-bottom: 16px;
+}
+
+.random-text-history-container label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: bold;
+}
+
+.random-text-history-container textarea {
+  display: block;
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #498083;
+  border-radius: 8px;
+  font: inherit;
+  resize: vertical;
 }
 
 footer {

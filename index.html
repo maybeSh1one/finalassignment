@@ -18,10 +18,11 @@
 </header>
 
 <section class="hero">
-  <p>小字</p>
+  <p>我覺得我做得很好</p>
   <h2>這是一個自我介紹頁面</h2>
   <p>
     別認真看這潦草東西就是對我最大的尊重
+    不過小遊戲可以玩一下，我做很久
   </p>
 </section>
 
@@ -39,13 +40,13 @@
       故事結束之前，有這麼一群冒冒失失的冒險者、達成那從未有誰完成的壯舉……這是屬於他們的篇章。
       
     </p>
-    <a href="https://youtu.be/-8ceupgFsUI?si=s0Ucbb_W65Do7LZe">聽聽我寫的歌吧</a>
+    <a href="https://youtu.be/-8ceupgFsUI?si=s0Ucbb_W65Do7LZe" target="_blank" rel="noopener noreferrer">聽聽我寫的歌吧</a>
   </article>
 
   <article class="business-card">
-    <h2>第三個</h2>
-    <p>請輸入文本</p>
-    <a href="#">再一個超連結</a>
+    <h2>你還想知道什麼？</h2>
+    <p>未完成的篇章因祈願來到。</p>
+    <a href="https://marshmallow-qa.com/xkjmyuc5vfy4oqd?t=tR3Btj&utm_medium=url_text&utm_source=promotion" target="_blank" rel="noopener noreferrer">傾訴</a>
   </article>
 
 </main>
@@ -56,28 +57,48 @@
   <h2>鄙人不才有點閒</h2>
   <p>
     小小的解謎遊戲
-    依照目前的遊玩反饋推算，大約四小時能跑一輪
+    我需要遊玩反饋 如果喜歡請告訴我......還有跑一輪需要多久啊
   </p>
 </main>
 
 <main class="work">
+
   <article class="work-card">
-    <h2>這是第一個</h2>
-    <p>老師說要交兩個。</p>
-    <a href="#">一個沒用的按鈕</a>
+    <h2>向遙遠的彼方</h2>
+    <p id="random-text-part" aria-live="polite">【好久好久以前】</p>
+    <p id="random-text-output" aria-live="polite">按下按鈕，抽取一句故事文本。</p>
+    <button class="random-text-button" id="random-text-button" type="button">抽取文字</button>
+    <div class="text-order-container" id="text-order-container" hidden>
+      <p>拖曳方塊或使用上下方向鍵，依原本順序由上至下排列：</p>
+      <ul class="text-order-list" id="text-order-list" aria-label="文本排序"></ul>
+      <button class="random-text-button" id="check-text-order" type="button">確認排序</button>
+      <p class="text-order-feedback" id="text-order-feedback" aria-live="polite"></p>
+    </div>
   </article>
 
   <article class="work-card">
-    <h2>這是第二個</h2>
-    <p>不知道要打什麼了所以【請輸入文本】。</p>
-    <a href="#">另一個沒用的按鈕</a>
+    <h2>你所經歷的</h2>
+    <p id="random-text-history-placeholder">隨旅人行進，真相將浮出水面</p>
+    <div class="random-text-history-container" id="random-text-history-container" hidden>
+      <label for="random-text-history">抽取過的文字放這裡</label>
+      <textarea id="random-text-history" rows="5" readonly></textarea>
+    </div>
+  </article>
+
+  <article class="work-card">
+    <h2>背包</h2>
+    <p id="backpack-empty">空</p>
+    <p id="backpack-instructions" hidden>拖曳道具方塊或使用上下方向鍵調整順序：</p>
+    <ul class="backpack-items" id="backpack-items" aria-label="背包道具" hidden></ul>
   </article>
 
 </main>
 
   <footer>
-    <p>最下面的小字</p>
+    <p>Fion Ruain</p>
   </footer>
+
+  <script src="script.js"></script>
 
 </body>
 
