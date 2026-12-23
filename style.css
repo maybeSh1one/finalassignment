@@ -15,7 +15,7 @@ body {
   justify-content: space-between;
   align-items: center;
   padding: 18px 7%;
-  background: #7e9ab6;
+  background: #000000;
 }
 
 
@@ -26,6 +26,7 @@ body {
 .logo {
   font-size: 24px;
   font-weight: bold;
+  color: #ffffff;
 }
 
 .site-header nav a {
@@ -43,8 +44,8 @@ body {
 .hero {
   min-height: 300px;
   padding: 64px 8%;
-  background: hsl(198, 59%, 30%);
-  color: white;
+  background: #2B303F;
+  color: #E7EAF2;
 }
 
 .hero p:first-child {
@@ -65,6 +66,17 @@ body {
 }
 /*橫幅結束*/
 
+/*標題*/
+.title {
+  width: 84%;
+  max-width: 1040px;
+  margin: 38px auto;
+}
+
+.title h2 {
+  margin: 10px 0 16px;
+  font-size: 46px;
+}
 
 .about-list {
   display: flex;
@@ -81,9 +93,9 @@ body {
 
   flex: 1 1 240px;
   padding: 24px;
-  border: 2px solid #1f5d78;
+  border: 2px solid #498083;
   border-radius: 16px;
-  background: white;
+  background: #FFFFFF;
 }
 
 .business-card a {
@@ -91,7 +103,7 @@ body {
   padding: 9px 14px;
   border-radius: 8px;
   color: rgb(0, 0, 0);
-  background: #33d8f5;
+  background: #E7EAF2;
   text-decoration: none;
 
   margin-top: auto;
@@ -115,7 +127,7 @@ body {
   padding: 24px;
   border: 2px solid #1f5d78;
   border-radius: 16px;
-  background: white;
+  background: #FFFFFF;
 }
 
 .work-card a {
@@ -123,7 +135,7 @@ body {
   padding: 9px 14px;
   border-radius: 8px;
   color: rgb(0, 0, 0);
-  background: #33d8f5;
+  background: #E7EAF2;
   text-decoration: none;
 
   margin-top: auto;
