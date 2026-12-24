@@ -10,6 +10,24 @@ function pickRandomText(texts) {
 }
 
 const starRiddleMarker = "猜猜看，我們是誰";
+const starRiddleStarAnswerStory = [
+  "【群星在閃耀】",
+  "【群星在閃耀】",
+  "【群星在閃耀】",
+  "【星光在尋找，星光的謎題】",
+  "【追尋星光的足跡，通往未知的遠方】"
+].join("<br>");
+const starRiddleSalAnswerStory = [
+  "「一閃一閃亮晶晶」",
+  "「漫天都是小星星」",
+  "「掛在天上放光明」",
+  "「好像……嗯？你好呀，新生的星光。」",
+  "「你好，明日之星、好奇的小星光。」",
+  "<strong>「「你找到薩爾啦！」」</strong>",
+  "薩爾有著相同的面孔、相同的聲音，一左一右牽起你的手。",
+  "<strong>「「你是誰？為什麼在這裡？」」</strong>",
+  "<strong>「「薩爾認識你嗎？」」</strong>"
+].join("<br>");
 const builtTowerPrelude = [
   "進入白色的高塔，這兒不同於外面的雜亂，陽光從窗外灑落，為鮮紅的地毯鋪上一層光。",
   "你能依稀聽到某人的歌聲，輕柔、溫暖，從高處傳來。<br>是薩沙爾？還是之前在森林中聽到的歌聲？抑或是......",
@@ -18,8 +36,9 @@ const builtTowerPrelude = [
   "在探索途中，或許會有些關於「謎題」的線索？<br>「仔細尋找吧，迷途的星光。」"
 ].join("<br><br>");
 const fallenTowerPrelude = [
-  "進入黑色的高塔，這裡鋪著鮮紅的地毯，溫暖而柔軟、刺眼的紅。天花板上的水晶燈被風吹出清脆的響聲，叮、叮、噠。急促的腳步聲......",
-  "你能依稀聽到某人的歌聲，輕柔、溫暖，從高處傳來。<br>是薩沙爾？還是之前在森林中聽到的歌聲？抑或是......",
+  "星光沿著軌道前行，來到這片土地。<br>火焰般的山林裡有座黑色高塔，剛才怎麼就沒發現呢？它是這麼顯眼，如此的......格格不入。許是曾有巨龍盤踞於此，將這燒得焦黑。",
+  "星光沿著步道前行，來到這座森林。<br>世界是如此寬廣，如同你的旅途，自遠方而來、於久遠終結。可昨日之星墜落於此，可昨日之星長眠於此……閃耀的星光不應埋藏於此。",
+  "星光沿著廊道前行，進入這座高塔。<br>天幕像無數寶石灑在仙子織成的綢緞之上，那是華美、璀璨……無一詞彙能形容的美。烏鴉靜坐在窗沿，直直看向訪客。",
   "<strong>⟡ 六芒星的謎題</strong><br>找到六位出題者，並解開謎題、登上塔頂<br>許下你的願望",
   "<small>玩家將作為故事的主角展開冒險</small>",
   "在探索途中，或許會有些關於「謎題」的線索？<br>「仔細尋找吧，迷途的星光。」"
@@ -180,7 +199,7 @@ const fallenTowerEvents = [
       烏鴉停在燭台旁，火光搖曳。<br>\
       或許你該帶上燭台前進。<br>\
       獲得道具【燭台】<br>\
-      【燭台】將在進行 66 次有效抽取後熄滅。"
+      <small>【燭台】將在進行 66 次有效抽取後熄滅。</small>"
   },
   {
     id: "library",
@@ -197,7 +216,7 @@ const fallenTowerEvents = [
       「迷途的旅人，你能助我一臂之力嗎？」<br>\
       ⟡ 請與少女進行演技比賽<br>\
       擲3d6，總和大於等於12時可獲得【少女的信物】。<br>\
-      每次抽取時皆進行一次判定。"
+      <small>每次抽取時皆進行一次判定。</small>"
   },
   {
     id: "skyGarden",
@@ -210,28 +229,31 @@ const fallenTowerEvents = [
       「我的歌聲……玫瑰或許早就聽膩了，你能為他們唱一曲嗎？」<br>\
       ⟡ 將歌聲獻與玫瑰<br>\
       擲3d6，總和大於等於12時可獲得【玫瑰花束】。<br>\
-      每次抽取時皆進行一次判定。"
+      <small>每次抽取時皆進行一次判定。</small>"
   },
   {
     id: "moonlitGarden",
     text: "<strong>【事件】-【月光之庭】</strong><br>\
       這個房間比塔內其他地方都要黑。房間中央有個小祭壇，似乎能放上什麼東西……<br>\
-      !db 月光之庭-<道具名稱><br>\
-      每次抽取時皆可嘗試一次 db，直到成功。"
+      <small>每次抽取時皆可嘗試一次，直到成功。</small>"
   },
   {
     id: "crow",
     text: "<strong>【事件】-【烏鴉】</strong><br>\
       烏鴉攔住你的去路，似乎想阻止你前進。<br>\
-      請做出選擇：在原地休息一段時間後繼續前進，或是回到上一個地點並繼續探索。<br>\
-      休息的時間請由之前的內容進行推測，可 @fion_ruain 進行確認。"
+      請做出選擇：在原地休息一段時間後繼續前進，或是回到上一個地點並繼續探索。"
+  },
+  {
+    id: "door",
+    text: "<strong>【事件】-【門扉】</strong><br>\
+      只有這扇門上有三個⟡標記……或許該去看看？"
   },
   {
     id: "goldenLion",
     text: "<strong>【事件】-【金獅】</strong><br>\
       廊道一旁放著金獅雕像，栩栩如生。他的眼睛好像看著你……不對，他確實看著你。<br>\
       「迷途的星光、好奇的訪客，你為何而來？」<br>\
-      請簡單 RP 回答後繼續前進。"
+      請簡單回答後繼續前進。"
   },
   {
     id: "whiteBird",
@@ -239,7 +261,24 @@ const fallenTowerEvents = [
       【白鳥在歌唱，星光的旋律】<br>\
       【白鳥在尋找，星光的訪客】<br>\
       白鳥向你提問：你是誰？我是誰？<br>\
-      請簡單 RP 回答後繼續前進。"
+      請簡單回答後繼續前進。"
+  }
+];
+
+const towerDoorEncounters = [
+  {
+    id: "wind",
+    text: "一陣詭異的風吹過，溫暖、綿長……像是誰的呼吸。門內一片漆黑，什麼都看不到。<br>\
+      <small>持有【燭台】者，燭火被這陣詭異的風吹熄了。</small>"
+  },
+  {
+    id: "goldenLion",
+    text: "推開門，一頭金獅的腦袋從旁探出。他大概有五公尺長，佔據了半個房間……<br>\
+      <small>可嘗試與金獅對話，或擲骰1d100<=30以嘗試逃跑，失敗時【銀月之證】-1</small>"
+  },
+  {
+    id: "emptyRoom",
+    text: "門內空蕩蕩的，什麼都沒有。"
   }
 ];
 
@@ -264,8 +303,9 @@ const fallenTowerRulesText =
   <strong>【規則】-【十八條】</strong> 真名帶有力量，有人共享著這份力量<br>\
   <strong>【規則】-【十九條】</strong> 信物與誓約請勿交與他人<br>\
   <strong>【規則】-【二十條】</strong> 塔內只有二十條規則，其中一部分是假的";
+const fallenTowerRuleTexts = fallenTowerRulesText.split(/<br>\s*/);
 const towerExtractionTexts = [
-  fallenTowerRulesText,
+  ...fallenTowerRuleTexts,
   ...fallenTowerEvents.map((event) => event.text)
 ];
 
@@ -374,7 +414,7 @@ const textParts = [
     texts: [
       "<strong>⟢ 追尋星光的足跡</strong><br>\
       【一閃一閃亮晶晶】<br>【天上掛著六芒星】<br>\
-      獲得星光× <dice6> ",
+      <small>獲得星光× <dice6> </small>",
 
       "<strong>⟢ 追尋星光的足跡</strong><br>\
       【群星在歌唱】<br>\
@@ -407,7 +447,7 @@ const textParts = [
       【群星在閃耀】<br>\
       【金獅長嘯一聲，群星閃耀】<br>\
       【金獅長嘯一聲，流星劃過】<br>\
-      【星光】-<dice6>-<dice6>-<dice6>",
+      <small>【星光】-<dice6>-<dice6>-<dice6></small>",
 
       "<strong>⟡ 追尋星光的足跡</strong><br>\
       【銀月高懸於天】<br>\
@@ -420,7 +460,7 @@ const textParts = [
       【群星在閃耀】<br>\
       【銀狼長號一聲，群星閃耀】<br>\
       【銀狼長號一聲，星光璀璨】<br>\
-      【星光】+<dice6>+<dice6>+<dice6>",
+      <small>【星光】+<dice6>+<dice6>+<dice6></small>",
 
       "<strong>⟢ 追尋星光的足跡</strong><br>\
       【群星在閃耀】<br>\
@@ -428,7 +468,7 @@ const textParts = [
       【群星在閃耀】<br>\
       【白鳥在高歌，群星閃耀】<br>\
       【白鳥在哀號，為群星送行】<br>\
-      <dice100>，結果大於等於30時【星光】-3d6",
+      <small><dice100>，結果大於等於30時【星光】-3d6</small>",
 
       "<strong>⟢ 追尋星光的足跡</strong><br>\
       【群星在閃耀】<br>\
@@ -436,7 +476,7 @@ const textParts = [
       【群星在閃耀】<br>\
       【黑鴉在哀號，群星閃耀】<br>\
       【黑鴉在祈禱，為群星送行】<br>\
-      <dice100>，結果大於30時【星光】+3d6",
+      <small><dice100>，結果大於30時【星光】+3d6</small>",
 
       "<strong>⟢ 追尋星光的足跡</strong><br>\
       【群星在閃耀】<br>\
@@ -444,13 +484,13 @@ const textParts = [
       【群星在閃耀】<br>\
       【守衛提起劍，劈開星空】<br>\
       【守衛提著劍，為星辰引路】<br>\
-      <dice100>，結果大於50時【星光】+3d6",
+      <small><dice100>，結果大於50時【星光】+3d6</small>",
 
       "<strong>⟢ 追尋星光的足跡</strong>\
       「一閃一閃亮晶晶」<br>\
       「漫天都是小星星」<br>\
       「「猜猜看，我們是誰？」」<br>\
-      輸入文字回答，至多嘗試三次，此後不再出現"
+      <small>輸入文字回答，至多嘗試三次，此後不再出現</small>"
 
     ]
   },
@@ -495,6 +535,7 @@ const textParts = [
   {
     label: "【星光墜落之塔-第二層終點】",
     prelude: secondFloorEndStory,
+    floorNumber: 2,
     texts: []
   },
   {
@@ -560,10 +601,10 @@ const textParts = [
 ];
 const starlightThresholdStory = [
   "星光沿著軌道前行，來到這片土地。",
-  "火焰般的山林裡有座白色高塔。塔身華麗，繁複而精美的大理石雕刻被藤蔓爬上，許是好些年未有人打理，但你仍能看出建造者的用心。",
-  "星光沿著步道前行，來到這座森林。",
+  "<br>火焰般的山林裡有座白色高塔。塔身華麗，繁複而精美的大理石雕刻被藤蔓爬上，許是好些年未有人打理，但你仍能看出建造者的用心。",
+  "<br>星光沿著步道前行，來到這座森林。",
   "世界是如此寬廣，如同你的旅途，自遠方而來、於久遠終結。是什麼風把你吹到這了？是什麼吸引你來到此處？是夢、是希望，是命運。",
-  "星光沿著廊道前行，進入這座高塔。",
+  "<br>星光沿著廊道前行，進入這座高塔。",
   "天幕像無數寶石灑在仙子織成的綢緞之上，那是無一詞彙能形容的美。高塔又是哪位匠人的傑作？你想起迷霧中那位黑袍巫師。"
 ].join("<br><br>");
 const remainingTexts = textParts.map((part) => [...part.texts]);
@@ -603,6 +644,7 @@ const nextFloorPartIndices = new Map([
 ]);
 
 const randomTextButton = document.querySelector("#random-text-button");
+const restartGameButton = document.querySelector("#restart-game-button");
 const randomTextPart = document.querySelector("#random-text-part");
 const randomTextOutput = document.querySelector("#random-text-output");
 const starlightCount = document.querySelector("#starlight-count");
@@ -612,6 +654,8 @@ const nextPhaseButton = document.querySelector("#next-phase-button");
 const nextFloorButton = document.querySelector("#next-floor-button");
 const moonlitItemActions = document.querySelector("#moonlit-item-actions");
 const moonlitItemFeedback = document.querySelector("#moonlit-item-feedback");
+const towerEventActions = document.querySelector("#tower-event-actions");
+const towerEventFeedback = document.querySelector("#tower-event-feedback");
 const starRiddleForm = document.querySelector("#star-riddle-form");
 const starRiddleAnswer = document.querySelector("#star-riddle-answer");
 const starRiddleFeedback = document.querySelector("#star-riddle-feedback");
@@ -651,6 +695,9 @@ let starRiddleAttempts = 0;
 let starRiddleSolved = false;
 let starRiddleConsumed = false;
 let starRiddlePromptPending = false;
+let moonlitGardenActive = false;
+let moonlitGardenAttempted = false;
+let towerEventPending = false;
 let atlasRiddlePending = false;
 let atlasRiddleSolved = false;
 let tideRiddlePending = false;
@@ -708,7 +755,11 @@ function recordTowerDraw(event = null) {
 
   if (event?.id === "candle") {
     candleHasBeenFound = true;
-    candleExpiryDrawCounts.push(towerTotalRaCount + 66);
+    const candleQuantity = getBackpackItemQuantity("燭台");
+    if (candleQuantity > 1) {
+      changeBackpackItem("燭台", 1 - candleQuantity);
+    }
+    candleExpiryDrawCounts = [towerTotalRaCount + 66];
   }
 
   updateCandleInventoryLabel();
@@ -752,7 +803,7 @@ function resolveTextEffects(text) {
     const threshold = Number(thresholdText);
     const itemOutcome = total >= threshold
       ? `成功，獲得【${itemName}】`
-      : `未達成條件，未獲得【${itemName}】`;
+      : "未達成條件";
 
     if (total >= threshold) {
       changeBackpackItem(itemName, 1);
@@ -795,15 +846,24 @@ function resolveTextEffects(text) {
         : diceResult > threshold;
 
       if (!meetsCondition) {
-        return `擲出 d100=${diceResult}，未達${comparison}${threshold}，星光數量不變`;
+        return `擲出 d100=${diceResult}，未達${comparison}${threshold}，【星光】數量不變`;
       }
 
       const { rolls, total } = rollThreeD6();
       const change = operation === "-" ? -total : total;
       starlight = Math.max(0, starlight + change);
-      return `擲出 d100=${diceResult}，達成條件，星光${operation}${total}（${rolls.join("+")}=${total}）`;
+      return `擲出 d100=${diceResult}，達成條件，【星光】${operation}${total}（${rolls.join("+")}=${total}）`;
     }
   );
+
+  const individualStarDicePattern = /【星光】\s*([+-])\s*<dice6>(?:\s*\1\s*<dice6>)*/gi;
+  resolvedText = resolvedText.replace(individualStarDicePattern, (match, operation) => {
+    const rolls = Array.from(match.matchAll(/<dice6>/gi), () => rollD6());
+    const total = rolls.reduce((sum, roll) => sum + roll, 0);
+    const change = operation === "-" ? -total : total;
+    starlight = Math.max(0, starlight + change);
+    return `【星光】${operation}${total}（${rolls.join("+")}=${total}）`;
+  });
 
   const unconditionalStarDicePattern = /【星光】\s*([+-])\s*3d6/gi;
   resolvedText = resolvedText.replace(unconditionalStarDicePattern, (match, operation) => {
@@ -826,7 +886,7 @@ function resolveTextEffects(text) {
     const amount = amountText.toLowerCase() === "<dice6>" ? rollD6() : Number(amountText);
     const isLoss = /^(失去|減少|扣除|消耗)$/.test(action);
     starlight = Math.max(0, starlight + (isLoss ? -amount : amount));
-    return `${action}星光× ${amount}`;
+    return `${action} 【星光】× ${amount}`;
   }).replace(/<dice6>/gi, () => String(rollD6()))
     .replace(/<dice100>/gi, () => String(rollD100()));
 
@@ -851,21 +911,27 @@ function handleStarRiddleSubmit(event) {
   }
 
   starRiddleAttempts += 1;
+  if (starRiddleAnswer.value.trim() === "星光") {
+    starRiddleConsumed = true;
+    starRiddlePromptPending = false;
+    starRiddleForm.hidden = true;
+    starRiddleFeedback.innerHTML = starRiddleStarAnswerStory;
+    starRiddleFeedback.hidden = false;
+    pendingStoryPartIndex = builtTowerPartIndex;
+    recordDrawnText(starRiddleStarAnswerStory);
+    randomTextButton.disabled = false;
+    return;
+  }
+
   if (starRiddleAnswer.value.trim() === "薩爾") {
     starRiddleSolved = true;
     starRiddleConsumed = true;
     starRiddlePromptPending = false;
     starRiddleForm.hidden = true;
-    starRiddleFeedback.innerHTML = "「一閃一閃亮晶晶」<br>\
-    「漫天都是小星星」<br>\
-    「掛在天上放光明」<br>\
-    「好像……嗯？你好呀，新生的星光。」<br>\
-    「你好，明日之星、好奇的旅人。」<br>\
-    <strong>「「你找到薩爾啦！」」</strong><br>\
-    薩爾有著相同的面孔、相同的聲音，一左一右牽起你的手。<br>\
-    <strong>「「你是誰？為什麼在這裡？」」</strong><br>\
-    <strong>「「薩爾認識你嗎？」」</strong>";
+    starRiddleFeedback.innerHTML = starRiddleSalAnswerStory;
     starRiddleFeedback.hidden = false;
+    pendingStoryPartIndex = fallenTowerPartIndex;
+    recordDrawnText(starRiddleSalAnswerStory);
     randomTextButton.disabled = false;
     return;
   }
@@ -909,8 +975,7 @@ function handleAtlasRiddleSubmit(event) {
   const riddleContinuation = starRiddleSolved
     ? fallenTowerThirdFloorRiddleContinuation
     : builtTowerThirdFloorRiddleContinuation;
-  drawnTexts.push(riddleContinuation);
-  randomTextHistory.value = drawnTexts.map(formatTextForHistory).join("\n");
+  recordDrawnText(riddleContinuation);
   preludePlaybackPending = true;
   displayTextGradually(riddleContinuation);
 }
@@ -935,8 +1000,7 @@ function handleTideRiddleSubmit(event) {
   tideRiddleForm.hidden = true;
   tideRiddleFeedback.hidden = true;
   randomTextButton.disabled = true;
-  drawnTexts.push(fourthFloorRiddleContinuation);
-  randomTextHistory.value = drawnTexts.map(formatTextForHistory).join("\n");
+  recordDrawnText(fourthFloorRiddleContinuation);
   preludePlaybackPending = true;
   displayTextGradually(fourthFloorRiddleContinuation);
 }
@@ -951,8 +1015,7 @@ function handleWhiteBirchLakeRiddleSubmit(event) {
   whiteBirchLakeRiddleSolved = true;
   whiteBirchLakeRiddleForm.hidden = true;
   randomTextButton.disabled = true;
-  drawnTexts.push(whiteBirchLakeRiddleContinuation);
-  randomTextHistory.value = drawnTexts.map(formatTextForHistory).join("\n");
+  recordDrawnText(whiteBirchLakeRiddleContinuation);
   preludePlaybackPending = true;
   displayTextGradually(whiteBirchLakeRiddleContinuation);
 }
@@ -976,8 +1039,7 @@ function renderLapusNarratDialogueOptions() {
       lapusNarratControls.hidden = true;
       lapusNarratDialogueOptions.hidden = true;
       randomTextButton.disabled = true;
-      drawnTexts.push(dialogue.text);
-      randomTextHistory.value = drawnTexts.map(formatTextForHistory).join("\n");
+      recordDrawnText(dialogue.text);
       preludePlaybackPending = true;
       displayTextGradually(dialogue.text);
     });
@@ -1130,6 +1192,7 @@ function finishPreludePlayback() {
   if (textParts[currentPartIndex].ending) {
     randomTextButton.disabled = true;
     nextFloorButton.hidden = true;
+    restartGameButton.hidden = false;
     return;
   }
 
@@ -1155,6 +1218,11 @@ function finishTyping() {
 
 function formatTextForHistory(text) {
   return formatTextBreaks(text).replace(/<\/?(?:strong|small)\b[^>]*>/gi, "");
+}
+
+function recordDrawnText(text) {
+  drawnTexts.push(text);
+  randomTextHistory.value = drawnTexts.map(formatTextForHistory).join("\n");
 }
 
 function getOrderLabel(text) {
@@ -1270,6 +1338,8 @@ function updateCandleInventoryLabel() {
 }
 
 function showMoonlitItemActions(isMoonlitGarden) {
+  moonlitGardenActive = isMoonlitGarden;
+  moonlitGardenAttempted = false;
   moonlitItemActions.replaceChildren();
   moonlitItemFeedback.hidden = true;
   moonlitItemFeedback.textContent = "";
@@ -1295,36 +1365,312 @@ function showMoonlitItemActions(isMoonlitGarden) {
   }
 }
 
+function showMoonlitItemFailure(message) {
+  moonlitItemActions.hidden = true;
+  moonlitItemFeedback.hidden = true;
+  randomTextButton.disabled = true;
+  preludePlaybackPending = true;
+  recordDrawnText(message);
+  displayTextGradually(message);
+}
+
+function clearTowerEventControls() {
+  towerEventActions.replaceChildren();
+  towerEventActions.hidden = true;
+  towerEventFeedback.textContent = "";
+  towerEventFeedback.hidden = true;
+  towerEventPending = false;
+}
+
+function completeTowerEventAction(historyText, feedbackText) {
+  recordDrawnText(historyText);
+  towerEventActions.hidden = true;
+  towerEventFeedback.textContent = feedbackText;
+  towerEventFeedback.hidden = false;
+  towerEventPending = false;
+  randomTextButton.disabled = false;
+  updateTowerRaCounter();
+}
+
+function completeTowerEventWithMarkup(historyText, feedbackHtml) {
+  recordDrawnText(historyText);
+  towerEventActions.hidden = true;
+  towerEventFeedback.innerHTML = feedbackHtml;
+  towerEventFeedback.hidden = false;
+  towerEventPending = false;
+  randomTextButton.disabled = false;
+  updateTowerRaCounter();
+}
+
+function showTowerDoorEncounter() {
+  const encounter = pickRandomText(towerDoorEncounters);
+  towerEventActions.replaceChildren();
+
+  if (encounter.id === "wind") {
+    if (getBackpackItemQuantity("燭台") > 0) {
+      candleExpiryDrawCounts = [];
+      updateCandleInventoryLabel();
+    }
+    completeTowerEventWithMarkup(encounter.text, encounter.text);
+    return;
+  }
+
+  if (encounter.id === "emptyRoom") {
+    completeTowerEventWithMarkup(encounter.text, encounter.text);
+    return;
+  }
+
+  towerEventFeedback.innerHTML = encounter.text;
+  towerEventFeedback.hidden = false;
+
+  const talkButton = document.createElement("button");
+  talkButton.className = "random-text-button";
+  talkButton.type = "button";
+  talkButton.textContent = "對話";
+  talkButton.addEventListener("click", () => {
+    towerEventActions.replaceChildren();
+    towerEventFeedback.textContent = "輸入想對金獅說的話：";
+
+    const form = document.createElement("form");
+    form.className = "star-riddle-form";
+    const label = document.createElement("label");
+    label.htmlFor = "tower-door-lion-dialogue";
+    label.textContent = "對金獅說：";
+
+    const answerInput = document.createElement("input");
+    answerInput.id = "tower-door-lion-dialogue";
+    answerInput.type = "text";
+    answerInput.autocomplete = "off";
+    answerInput.required = true;
+
+    const submitButton = document.createElement("button");
+    submitButton.className = "random-text-button";
+    submitButton.type = "submit";
+    submitButton.textContent = "送出";
+
+    form.append(label, answerInput, submitButton);
+    form.addEventListener("submit", (submitEvent) => {
+      submitEvent.preventDefault();
+      const dialogue = answerInput.value.trim();
+      if (!dialogue) {
+        towerEventFeedback.textContent = "請輸入要說的話。";
+        answerInput.focus();
+        return;
+      }
+
+      completeTowerEventAction(
+        `【與金獅對話】${dialogue}`,
+        "你嘗試與金獅交談。按下「繼續」繼續行動。"
+      );
+    });
+
+    towerEventActions.append(form);
+    answerInput.focus();
+  });
+
+  const escapeButton = document.createElement("button");
+  escapeButton.className = "random-text-button";
+  escapeButton.type = "button";
+  escapeButton.textContent = "逃跑";
+  escapeButton.addEventListener("click", () => {
+    const diceResult = rollD100();
+    if (diceResult <= 30) {
+      completeTowerEventWithMarkup(
+        `【逃跑】d100=${diceResult}，成功`,
+        `擲出 d100=${diceResult}，你成功逃離房間。`
+      );
+      return;
+    }
+
+    if (getBackpackItemQuantity("銀月之證") > 0) {
+      changeBackpackItem("銀月之證", -1);
+      completeTowerEventWithMarkup(
+        `【逃跑】d100=${diceResult}，失敗，失去【銀月之證】×1`,
+        `擲出 d100=${diceResult}，逃跑失敗，失去【銀月之證】×1。`
+      );
+      return;
+    }
+
+    completeTowerEventWithMarkup(
+      `【逃跑】d100=${diceResult}，失敗，沒有【銀月之證】可失去`,
+      `擲出 d100=${diceResult}，逃跑失敗，但你沒有【銀月之證】可失去。`
+    );
+  });
+
+  towerEventActions.append(talkButton, escapeButton);
+}
+
+function showTowerEventActions(event) {
+  if (!event || !["goldenLion", "whiteBird", "crow", "door"].includes(event.id)) {
+    return;
+  }
+
+  clearTowerEventControls();
+  towerEventPending = true;
+  randomTextButton.disabled = true;
+  nextPhaseButton.hidden = true;
+  towerEventActions.hidden = false;
+
+  if (event.id === "door") {
+    const enterButton = document.createElement("button");
+    enterButton.className = "random-text-button";
+    enterButton.type = "button";
+    enterButton.textContent = "進入";
+    enterButton.addEventListener("click", showTowerDoorEncounter);
+
+    const leaveButton = document.createElement("button");
+    leaveButton.className = "random-text-button";
+    leaveButton.type = "button";
+    leaveButton.textContent = "離開";
+    leaveButton.addEventListener("click", () => {
+      completeTowerEventAction(
+        "【離開門扉】",
+        "你選擇離開。按下「繼續」繼續探索。"
+      );
+    });
+
+    towerEventActions.append(enterButton, leaveButton);
+    return;
+  }
+
+  if (event.id === "goldenLion" || event.id === "whiteBird") {
+    const form = document.createElement("form");
+    form.className = "star-riddle-form";
+    const inputId = `tower-event-${event.id}-answer`;
+    const label = document.createElement("label");
+    label.htmlFor = inputId;
+    label.textContent = event.id === "goldenLion" ? "回答金獅：" : "回答白鳥：";
+
+    const answerInput = document.createElement("input");
+    answerInput.id = inputId;
+    answerInput.type = "text";
+    answerInput.autocomplete = "off";
+    answerInput.required = true;
+
+    const submitButton = document.createElement("button");
+    submitButton.className = "random-text-button";
+    submitButton.type = "submit";
+    submitButton.textContent = "送出回答";
+
+    form.append(label, answerInput, submitButton);
+    form.addEventListener("submit", (submitEvent) => {
+      submitEvent.preventDefault();
+      const answer = answerInput.value.trim();
+      if (!answer) {
+        towerEventFeedback.textContent = "請輸入回答後再繼續。";
+        towerEventFeedback.hidden = false;
+        answerInput.focus();
+        return;
+      }
+
+      completeTowerEventAction(
+        `【玩家回答】${answer}`,
+        "回答已記錄。按下「繼續」即可繼續行動。"
+      );
+    });
+
+    towerEventActions.append(form);
+    answerInput.focus();
+    return;
+  }
+
+  const restButton = document.createElement("button");
+  restButton.className = "random-text-button";
+  restButton.type = "button";
+  restButton.textContent = "休息";
+  restButton.addEventListener("click", () => {
+    towerEventActions.replaceChildren();
+    towerEventFeedback.textContent = "【稍微休息一下吧！】";
+    towerEventFeedback.hidden = false;
+    recordDrawnText("【稍微休息一下吧！】");
+
+    const form = document.createElement("form");
+    form.className = "star-riddle-form";
+    const inputId = "tower-rest-minutes";
+    const label = document.createElement("label");
+    label.htmlFor = inputId;
+    label.textContent = "休息時間（分鐘）：";
+
+    const minutesInput = document.createElement("input");
+    minutesInput.id = inputId;
+    minutesInput.type = "number";
+    minutesInput.min = "1";
+    minutesInput.step = "1";
+    minutesInput.required = true;
+
+    const submitButton = document.createElement("button");
+    submitButton.className = "random-text-button";
+    submitButton.type = "submit";
+    submitButton.textContent = "確認休息";
+
+    form.append(label, minutesInput, submitButton);
+    form.addEventListener("submit", (submitEvent) => {
+      submitEvent.preventDefault();
+      const minutes = Number(minutesInput.value);
+      if (!Number.isSafeInteger(minutes) || minutes < 1) {
+        towerEventFeedback.textContent = "【稍微休息一下吧！】請輸入大於 0 的整數分鐘。";
+        towerEventFeedback.hidden = false;
+        minutesInput.focus();
+        return;
+      }
+
+      completeTowerEventAction(
+        `【休息】${minutes} 分鐘`,
+        `休息了 ${minutes} 分鐘。按下「繼續」即可繼續行動。`
+      );
+    });
+
+    towerEventActions.append(form);
+    minutesInput.focus();
+  });
+
+  const continueButton = document.createElement("button");
+  continueButton.className = "random-text-button";
+  continueButton.type = "button";
+  continueButton.textContent = "繼續行動";
+  continueButton.addEventListener("click", () => {
+    completeTowerEventAction(
+      "【選擇繼續行動】",
+      "你選擇繼續行動。按下「繼續」繼續探索。"
+    );
+  });
+
+  towerEventActions.append(restButton, continueButton);
+}
+
 function useMoonlitItem(itemName) {
+  if (!moonlitGardenActive || moonlitGardenAttempted) {
+    return;
+  }
+
+  moonlitGardenAttempted = true;
+  moonlitGardenActive = false;
+  moonlitItemActions.hidden = true;
+
   const item = Array.from(backpackItemsList.children)
     .find((entry) => entry.dataset.itemName === itemName);
   if (!item) {
-    moonlitItemFeedback.textContent = `背包中沒有道具【${itemName}】。`;
-    moonlitItemFeedback.hidden = false;
+    showMoonlitItemFailure(`背包中沒有道具【${itemName}】。`);
     return;
   }
 
   if (itemName !== "銀月之證") {
-    moonlitItemFeedback.textContent = "祭壇閃過一到微光，很快又暗了下去。";
-    moonlitItemFeedback.hidden = false;
+    showMoonlitItemFailure("祭壇閃過一道微光，很快又暗了下去。");
     return;
   }
 
   if (!towerEndPartIndices.has(currentPartIndex)) {
-    moonlitItemFeedback.textContent = "此層尚未設置終點，無法使用銀月之證。";
-    moonlitItemFeedback.hidden = false;
+    showMoonlitItemFailure("此層尚未設置終點，無法使用銀月之證。");
     return;
   }
 
   changeBackpackItem(itemName, -1);
-  moonlitItemActions.hidden = true;
   moonlitItemFeedback.hidden = true;
   silverMoonShortcutUsed = true;
   updateTowerRaCounter();
   const resultText = "祭壇發出小小的光芒，當光芒消失時，你放上的那塊銀月之證也消失無蹤。<br><br><strong>【可直接前往本層終點】</strong>";
   displayTextGradually(resultText);
-  drawnTexts.push(resultText);
-  randomTextHistory.value = drawnTexts.map(formatTextForHistory).join("\n");
+  recordDrawnText(resultText);
 }
 
 function applyItemEffects(text) {
@@ -1337,6 +1683,115 @@ function applyItemEffects(text) {
   }
 }
 
+function getTowerRulesRecap() {
+  const drawnRuleLabels = new Set(
+    drawnTexts.flatMap((text) => Array.from(
+      text.matchAll(/【規則】-【([^】]+)】/g),
+      (match) => match[1]
+    ))
+  );
+
+  return fallenTowerRuleTexts.map((ruleText) => {
+    const ruleLabel = ruleText.match(/【規則】-【([^】]+)】/)?.[1];
+    if (!ruleLabel) {
+      throw new Error("Tower rule entry is missing its label.");
+    }
+
+    if (drawnRuleLabels.has(ruleLabel)) {
+      return ruleText;
+    }
+
+    const number = ruleLabel.replace(/^第/, "").replace(/條$/, "");
+    return `【規則】-【第${number}條】-？`;
+  }).join("<br>");
+}
+
+function restartGame() {
+  clearInterval(typingTimer);
+  typingTimer = null;
+  typingCharacters = [];
+  typingCharacterIndex = 0;
+  draggedItem = null;
+  draggedItemList = null;
+
+  remainingTexts.forEach((part, index) => {
+    remainingTexts[index] = [...textParts[index].texts];
+  });
+  drawnTexts.length = 0;
+  recordedPartLabels.clear();
+  currentPartIndex = 0;
+  starlight = 0;
+  starlightThresholdStoryShown = false;
+  starRiddleAttempts = 0;
+  starRiddleSolved = false;
+  starRiddleConsumed = false;
+  starRiddlePromptPending = false;
+  moonlitGardenActive = false;
+  moonlitGardenAttempted = false;
+  towerEventPending = false;
+  atlasRiddlePending = false;
+  atlasRiddleSolved = false;
+  tideRiddlePending = false;
+  tideRiddleSolved = false;
+  whiteBirchLakeRiddlePending = false;
+  whiteBirchLakeRiddleSolved = false;
+  lapusNarratCompanyStoryShown = false;
+  unlockedLapusNarratDialogues.clear();
+  unlockedLapusNarratDialogues.add("lapusNarrat");
+  pendingStoryPartIndex = null;
+  preludePlaybackPending = false;
+  towerRaCount = 0;
+  towerTotalRaCount = 0;
+  candleExpiryDrawCounts = [];
+  candleHasBeenFound = false;
+  silverMoonShortcutUsed = false;
+
+  randomTextPart.textContent = textParts[0].label;
+  randomTextOutput.textContent = "按下按鈕，抽取一句故事文本。";
+  randomTextButton.hidden = false;
+  randomTextButton.disabled = false;
+  restartGameButton.hidden = true;
+  currentLocation.textContent = "";
+  currentLocation.hidden = true;
+  nextPhaseButton.hidden = true;
+  nextFloorButton.hidden = true;
+  starlightCount.hidden = true;
+  towerRaCounter.hidden = true;
+  randomTextHistory.value = "";
+  randomTextHistoryContainer.hidden = true;
+  randomTextHistoryPlaceholder.hidden = false;
+  backpackItemsList.replaceChildren();
+  backpackItemsList.hidden = true;
+  backpackInstructions.hidden = true;
+  backpackEmpty.hidden = false;
+  showMoonlitItemActions(false);
+  clearTowerEventControls();
+  starRiddleForm.hidden = true;
+  starRiddleAnswer.value = "";
+  starRiddleFeedback.textContent = "";
+  starRiddleFeedback.hidden = true;
+  atlasRiddleForm.hidden = true;
+  atlasRiddleAnswer.value = "";
+  atlasRiddleFeedback.textContent = "";
+  atlasRiddleFeedback.hidden = true;
+  tideRiddleForm.hidden = true;
+  tideRiddleAnswer.value = "";
+  tideRiddleFeedback.textContent = "";
+  tideRiddleFeedback.hidden = true;
+  whiteBirchLakeRiddleForm.hidden = true;
+  whiteBirchLakeRiddleAnswer.value = "";
+  lapusNarratControls.hidden = true;
+  lapusNarratDialogueOptions.replaceChildren();
+  lapusNarratDialogueOptions.hidden = true;
+  textOrderContainer.hidden = true;
+  textOrderList.replaceChildren();
+  textOrderFeedback.textContent = "";
+  updateStarlightDisplay();
+  updateTowerRaCounter();
+}
+
+restartGameButton.addEventListener("click", restartGame);
+
 nextPhaseButton.addEventListener("click", () => {
   const endPartIndex = towerEndPartIndices.get(currentPartIndex);
   if (!textParts[currentPartIndex].towerPool
@@ -1346,6 +1801,7 @@ nextPhaseButton.addEventListener("click", () => {
     return;
   }
 
+  clearTowerEventControls();
   currentPartIndex = endPartIndex;
   if (currentPartIndex === thirdFloorEndPartIndex) {
     atlasRiddleSolved = false;
@@ -1362,6 +1818,9 @@ nextPhaseButton.addEventListener("click", () => {
   const endStory = currentPartIndex === fifthFloorEndPartIndex && starRiddleSolved
     ? fallenTowerFifthFloorEndStory
     : textParts[currentPartIndex].prelude;
+  const finalStory = currentPartIndex === towerTopPartIndex
+    ? `${endStory}<br><br>${getTowerRulesRecap()}`
+    : endStory;
   randomTextPart.textContent = textParts[currentPartIndex].label;
   currentLocation.textContent = textParts[currentPartIndex].locationLabel
     ? `目前位置：${textParts[currentPartIndex].locationLabel}`
@@ -1379,12 +1838,11 @@ nextPhaseButton.addEventListener("click", () => {
     drawnTexts.push(partLabel);
     recordedPartLabels.add(partLabel);
   }
-  drawnTexts.push(endStory);
-  randomTextHistory.value = drawnTexts.map(formatTextForHistory).join("\n");
+  recordDrawnText(finalStory);
   randomTextHistoryPlaceholder.hidden = true;
   randomTextHistoryContainer.hidden = false;
   preludePlaybackPending = true;
-  displayTextGradually(endStory);
+  displayTextGradually(finalStory);
 });
 
 nextFloorButton.addEventListener("click", () => {
@@ -1392,6 +1850,7 @@ nextFloorButton.addEventListener("click", () => {
     return;
   }
 
+  clearTowerEventControls();
   const nextFloorIndex = nextFloorPartIndices.get(currentPartIndex);
   if (nextFloorIndex === undefined) {
     return;
@@ -1412,14 +1871,17 @@ nextFloorButton.addEventListener("click", () => {
 
   const nextFloorLabel = textParts[currentPartIndex].label;
   if (!recordedPartLabels.has(nextFloorLabel)) {
-    drawnTexts.push(nextFloorLabel);
+    recordDrawnText(nextFloorLabel);
     recordedPartLabels.add(nextFloorLabel);
-    randomTextHistory.value = drawnTexts.map(formatTextForHistory).join("\n");
   }
 });
 
 randomTextButton.addEventListener("click", () => {
-  if (starRiddlePromptPending || atlasRiddlePending || tideRiddlePending || whiteBirchLakeRiddlePending) {
+  if (starRiddlePromptPending
+    || towerEventPending
+    || atlasRiddlePending
+    || tideRiddlePending
+    || whiteBirchLakeRiddlePending) {
     return;
   }
 
@@ -1431,6 +1893,8 @@ randomTextButton.addEventListener("click", () => {
     finishTyping();
     return;
   }
+
+  clearTowerEventControls();
 
   if (pendingStoryPartIndex !== null) {
     currentPartIndex = pendingStoryPartIndex;
@@ -1525,6 +1989,7 @@ randomTextButton.addEventListener("click", () => {
   if (textParts[currentPartIndex].towerPool) {
     recordTowerDraw(selectedEvent);
   }
+  showTowerEventActions(selectedEvent);
   showMoonlitItemActions(selectedEvent?.id === "moonlitGarden");
 
   if (selectedText.includes(starRiddleMarker)) {
@@ -1589,8 +2054,7 @@ lapusNarratContinueButton.addEventListener("click", () => {
     unlockedLapusNarratDialogues.add("lrciesFabulae");
     lapusNarratControls.hidden = true;
     randomTextButton.disabled = true;
-    drawnTexts.push(lapusNarratCompanyStory);
-    randomTextHistory.value = drawnTexts.map(formatTextForHistory).join("\n");
+    recordDrawnText(lapusNarratCompanyStory);
     preludePlaybackPending = true;
     displayTextGradually(lapusNarratCompanyStory);
     return;

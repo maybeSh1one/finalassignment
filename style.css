@@ -35,7 +35,7 @@ small {
 }
 
 .site-header nav a {
-  display: inline-block;
+  display: right;
   padding: 9px 14px;
   border-radius: 8px;
   color: #E7EAF2;
@@ -50,7 +50,7 @@ small {
   min-height: 300px;
   padding: 64px 8%;
   background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)),
-    url("https://images.plurk.com/7iP92zdscRgORaxioKWzW.jpg") center / cover no-repeat;
+    url("https://images.plurk.com/2IUmqGcusvULwNXp5dfMWn.png") center / cover no-repeat;
   background-color: #2B303F;
   color: #C0C5D5;
 }
